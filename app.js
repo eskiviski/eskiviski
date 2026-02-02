@@ -194,13 +194,19 @@ const buildQuizQuestion = (round) => {
       : contentType === "synonym"
         ? synonymGroups.flat()
         : antonymPairs.flat();
-  const decoys = takeSample(
-    optionPool.filter((item) => item !== question.answer),
-    3
-  );
+  let options = [question.answer];
+  const wrongAnswers = optionPool.filter((item) => item !== question.answer);
+  while (options.length < 4 && wrongAnswers.length) {
+    const randomPick =
+      wrongAnswers[Math.floor(Math.random() * wrongAnswers.length)];
+    if (!options.includes(randomPick)) {
+      options.push(randomPick);
+    }
+  }
+  options = options.sort(() => Math.random() - 0.5);
   return {
     ...question,
-    options: shuffle([question.answer, ...decoys]),
+    options,
   };
 };
 
