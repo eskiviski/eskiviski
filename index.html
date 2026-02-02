@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>İngilizce Kelime Pratiği</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header>
+        <div>
+          <p class="eyebrow">Kelime Pratiği</p>
+          <h1>İngilizce Kelime Eşleştirme & Test</h1>
+          <p class="sub">
+            Verilen kelimeleri Türkçe anlamları, eş anlamları ve zıt anlamlarıyla
+            eşleştirin veya çoktan seçmeli testlerle pratik yapın.
+          </p>
+        </div>
+        <div class="mode-card">
+          <label for="practice-type">Pratik Türü</label>
+          <select id="practice-type">
+            <option value="matching">Eşleştirme</option>
+            <option value="quiz">Çoktan Seçmeli</option>
+          </select>
+          <label for="content-type">İçerik</label>
+          <select id="content-type">
+            <option value="meaning">Türkçe Anlam</option>
+            <option value="synonym">Eş Anlam</option>
+            <option value="antonym">Zıt Anlam</option>
+          </select>
+          <button id="new-round" class="primary">Yeni Tur</button>
+        </div>
+      </header>
+
+      <main>
+        <section class="panel" id="matching-panel">
+          <div class="panel-header">
+            <h2>Eşleştirme Kartları</h2>
+            <p id="matching-instructions"></p>
+          </div>
+          <div class="matching-grid">
+            <div>
+              <h3>İngilizce</h3>
+              <div class="card-list" id="prompt-list"></div>
+            </div>
+            <div>
+              <h3>Seçenekler</h3>
+              <div class="card-list" id="option-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" id="quiz-panel">
+          <div class="panel-header">
+            <h2>Çoktan Seçmeli Test</h2>
+            <p id="quiz-question"></p>
+          </div>
+          <div class="quiz-options" id="quiz-options"></div>
+          <div class="quiz-footer">
+            <p id="quiz-feedback"></p>
+            <button id="next-question" class="primary">Sonraki Soru</button>
+          </div>
+        </section>
+
+        <section class="panel info">
+          <h2>Kendi İlerlemeni Takip Et</h2>
+          <p id="progress-text"></p>
+          <div class="progress-bar">
+            <div class="progress" id="progress-fill"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
